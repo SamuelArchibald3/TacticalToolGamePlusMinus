@@ -10,7 +10,7 @@ TTG_CHANGELOG = {
 	{
 		date = "Nov 29",
 		notes = {
-			"Repair Stick: 25 per hit (was 15), swings every second (was 1.5), no longer heals players, longer reach",
+			"Repair Stick: 25 per hit (was 15), swings every second (was 1.5), longer reach",
 			"Repair Stick: buying more now really does swing faster, as the shop said",
 			"Blast-Trap: enemy buildings no longer set it off, 10s between blasts (was 4), and it no longer snares",
 			"Blast-Trap: can't be built close enough to the objective to blast anyone on it",
