@@ -52,44 +52,9 @@ end
 
 
 
---The boulders right click steers: the ones its holder threw with this tool's
---kind of boulder, and nobody else's. SWEP:OwnThrown, in base_ttgtool, says
---how they are found and why not from a list.
-function SWEP:OwnBoulders()
-	return self:OwnThrown()
-end
-
-
-
---Steer your boulders toward where you are aiming.
+--Right click does nothing: boulders can no longer be steered.
 function SWEP:SecondaryAttack()
-	if CurTime() < self:GetNextSecondaryFire() then return end
-
-	local mine = self:OwnBoulders()
-
-	--aimed past the boulders themselves, at whatever is behind them
-	local filter = { self.Owner }
-	table.Add( filter, mine )
-
-	local tr = util.TraceLine( {
-		start = self.Owner:GetShootPos(),
-		endpos = self.Owner:GetShootPos() + self.Owner:GetAimVector() * 16384,
-		filter = filter
-	} )
-
-	for _, ent in ipairs( mine ) do
-		local phys = ent:GetPhysicsObject()
-
-		--A knockback takes control away for a moment (ENT:BreakControl), which
-		--is also why this sets the velocity rather than using ENT:Knockback.
-		if ent.CanControl != false and IsValid( phys ) then
-			local move_ang = ( tr.HitPos - ent:GetPos() ):GetNormal()
-
-			phys:SetVelocity( Vector( move_ang.x, move_ang.y, 0 ) * self.Ref.force_phys )
-		end
-	end
-
-	self.Weapon:SetNextSecondaryFire( CurTime() + self.Ref.rate_of_fire_secondary )
+	return false
 end
 
 

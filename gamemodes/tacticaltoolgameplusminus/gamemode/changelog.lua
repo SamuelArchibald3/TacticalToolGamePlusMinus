@@ -8,9 +8,14 @@
 
 TTG_CHANGELOG = {
 	{
-		date = "Oct 29",
+		date = "Nov 29",
 		notes = {
-			"Claude Item, Claude Weapon and Claude Ability: out of the shop for now",
+			"Repair Stick: 25 per hit (was 15), swings every second (was 1.5), no longer heals players, longer reach",
+			"Repair Stick: buying more now really does swing faster, as the shop said",
+			"Blast-Trap: enemy buildings no longer set it off, 10s between blasts (was 4), and it no longer snares",
+			"Blast-Trap: can't be built close enough to the objective to blast anyone on it",
+			"Boulder and Evil Boulder: can no longer be steered",
+			"Slow Pellet: 4 shots per clip (was 5)",
 		},
 	},
 	{

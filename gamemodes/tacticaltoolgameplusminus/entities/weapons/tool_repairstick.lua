@@ -49,9 +49,8 @@ SWEP.Secondary.DefaultClip	= -1				// Default number of bullets in a clip
 SWEP.Secondary.Automatic	= true			// Automatic/Semi Auto
 SWEP.Secondary.Ammo			= "None"
 
-SWEP.HitDistance = 80
+SWEP.HitDistance = 100
 
-SWEP.PlayerHeal = 2
 SWEP.BuildableHeal = 5
 
 
@@ -132,17 +131,8 @@ function SWEP:SwingMelee( )
 		
 		local aim = self.Owner:GetForward() 
 
-		if ( IsValid( tr.Entity )) and tr.Entity:IsPlayer() then
-			self.Owner:EmitSound( self.Ref.heal_sound ) 
-			
-			local dmginfo = DamageInfo()
-				dmginfo:SetDamage( -self.Ref.heal_amount_player )
-				//print("healng opkayt")
-				tr.Entity:TakeDamageInfo( dmginfo )
-			return true
-			
-		
-		elseif ( IsValid( tr.Entity )) and CheckIfInEntTable(tr.Entity) then
+		--Buildings only: players are not healed by it
+		if ( IsValid( tr.Entity )) and CheckIfInEntTable(tr.Entity) then
 				self.Owner:EmitSound( self.Ref.heal_sound ) 
 				
 				local dmginfo = DamageInfo()

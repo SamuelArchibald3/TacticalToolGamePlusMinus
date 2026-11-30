@@ -82,6 +82,7 @@ function TTGWeapon:AddOneGun(  )
 	
 	if toolref.upgrades_rateoffire == true then
 		self.Primary.Delay = self.Primary.Delay - ( toolref.rate_of_fire * .20 )	--make the gun have have a faster rate of fire
+		self.Primary.Delay = math.max( self.Primary.Delay, toolref.rate_of_fire * .40 )	--but never more than 2.5x as fast, or a fifth copy fires every tick
 		self.BaseDelay = self.Primary.Delay 
 	end
 	

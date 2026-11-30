@@ -45,6 +45,13 @@ function ENT:PhysicsCollide(data, phys)
 	
 		local pos = data.HitPos
 		local world = data.HitEntity
+
+		if self:TooCloseToObjective( pos ) then
+			self.HitSurface = true
+			self:RefuseNearObjective()
+			return
+		end
+
 		self:BuildFromCollision( data, pos )
 		
 		self.HitSurface = true
@@ -52,6 +59,50 @@ function ENT:PhysicsCollide(data, phys)
 		self.HitPostion = data.HitPos
 	end
 	
+end
+
+
+--It is never built where its blast could catch somebody on the objective.
+--The blast takes anyone whose hull its sphere touches (ents.FindInSphere), so
+--the zone's box is grown by a standing player's hull, and the trap has to land
+--further than its blast radius from that.
+local PLAYER_HULL = Vector( 32, 32, 72 )
+
+function ENT:TooCloseToObjective( pos )
+	for _, zone in ipairs( G_LiveZones or {} ) do
+		if IsValid( zone ) then
+			local mins, maxs = zone:WorldSpaceAABB()
+			mins = mins - PLAYER_HULL
+			maxs = maxs + PLAYER_HULL
+
+			local nearest = Vector(
+				math.Clamp( pos.x, mins.x, maxs.x ),
+				math.Clamp( pos.y, mins.y, maxs.y ),
+				math.Clamp( pos.z, mins.z, maxs.z ) )
+
+			if pos:Distance( nearest ) <= self.Ref.radius_effect then return true end
+		end
+	end
+
+	return false
+end
+
+
+--Landed too near the objective: it goes, and its thrower gets it back.
+function ENT:RefuseNearObjective()
+	local ply = self.Creator
+
+	if IsValid( ply ) then
+		ply:ChatPrint( "Blast-Trap: too close to the objective to build. It's back in your inventory." )
+
+		local wep = ply:GetWeapon( "tool_airblastmachine" )
+		if IsValid( wep ) then
+			wep:SetClip1( wep:Clip1() + 1 )
+			wep:SetTTGAmmo( wep:Clip1() )
+		end
+	end
+
+	self:Remove()
 end
 
 
@@ -103,8 +154,8 @@ function ENT:Think()
 			if self.OnCooldown != true then
 				self:AirblastAbility(  )
 			end
-		--an enemy Bot sets it off as an enemy player does
-		elseif ( CheckIfInEntTable( ent ) or ent:IsTTGBot() ) and ent != self and ent.TTG_Team != self.TTG_Team then
+		--an enemy Bot sets it off as an enemy player does; enemy buildings do not
+		elseif ent:IsTTGBot() and ent.TTG_Team != self.TTG_Team then
 			if self.OnCooldown != true then
 				self:AirblastAbility(  )
 			end
@@ -126,9 +177,8 @@ function ENT:AirblastAbility( blastallies )
 	local function BlastEnt( ent )
 		if ent:IsPlayer() then
 		
-			--if the player doesnt have hunker on, then snare them
+			--if the player doesnt have hunker on, stop them before the blast (no snare)
 			if ent:HowManyOfThisBuff( "Buff_Hunker" ) < 1 then
-				ent:AddBuff( "Buff_Snare", self.Ref.snare_duration, false )
 				ent:SetVelocity( -ent:GetVelocity() * 1 )
 			end
 			
