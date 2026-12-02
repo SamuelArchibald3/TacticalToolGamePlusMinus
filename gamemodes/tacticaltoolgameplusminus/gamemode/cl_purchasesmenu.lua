@@ -68,17 +68,21 @@ end
 ------------------------------------------------------------------------------------------------------------*/
 
 
---How tall the purchases panels are: just tall enough for a team of three with
---four tools each to show without any of it scrolling out of sight. It was a
---fixed 450, which cut the third player's last tools off.
+--How tall the purchases panels are: down most of the screen, and never less
+--than a team of three with four tools each needs to show without scrolling. It
+--was a fixed 450, which cut the third player's last tools off.
 --
---Worked out from the fonts the rows are drawn in, because how tall a line is
+--That minimum is worked out from the fonts the rows are drawn in, because how tall a line is
 --depends on the resolution those fonts were made at. What the list holds: the
 --role header if there is one (a label left at the default 24 tall), then per
 --player their name, a line per tool and a blank spacer in the small font, with
 --5 between every row - the same rows the Update functions below build.
 local FIT_PLAYERS = 3
 local FIT_TOOLS = 4
+
+--Space left under the panels: they stop above the ability slots (left) and
+--the tool's bind hints (right), which reach about 335 up from the bottom
+local PANEL_BOTTOM_GAP = 350
 
 function TTG_PurchasesPanelHeight( header )
 	surface.SetFont( "TheDefaultSettings7" )
@@ -99,7 +103,11 @@ function TTG_PurchasesPanelHeight( header )
 
 	--the list starts 25 down the frame, and a few pixels spare so the last
 	--line is not flush against the bottom edge
-	return tall + 25 + 6
+	local fit = tall + 25 + 6
+
+	--Long: every panel starts 100 down the screen, so run it down to the gap
+	--above the HUD. The fit above is the floor, for screens too short for that.
+	return math.max( fit, ScrH() - 100 - PANEL_BOTTOM_GAP )
 end
 
 
