@@ -82,8 +82,10 @@ function ENT:KnockBackStuff()
 					ent:SetVelocity( knock_ang * self.Ref.force_player_blast )
 				end
 				]]--
-				break
-				
+
+				--Nothing, and carry on to the rest. This was a break, which
+				--left every prop after the first player in range unpushed.
+
 			--blast back physics ent
 			elseif ent:GetPhysicsObject( ):IsValid() then
 			
