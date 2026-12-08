@@ -29,9 +29,10 @@ function SWEP:SecondaryAttack()
 		if self.CurQuickPort.Built != true then return end
 		if !SERVER then return end
 
-		--nowhere by the pad the player fits: refuse, uncharged
+		--nowhere by the pad the player fits: teleport anyway, to the old
+		--spot 32 above the pad
 		local portpos = self.Owner:FindQuickportSpot( self.CurQuickPort )
-		if portpos == nil then return end
+			or self.CurQuickPort:GetPos() + Vector( 0, 0, 32 )
 
 		self:TakePrimaryAmmo(1)
 		self.Weapon:SetNextPrimaryFire( CurTime() + self.Primary.Delay )

@@ -11,7 +11,7 @@ TTG_CHANGELOG = {
 		date = "Dec 6",
 		notes = {
 			"Building Bomb: 30 damage per direct hit (was 25), and no longer hits C4",
-			"QuickPort: never puts you inside a wall. If there's no room by the pad, it doesn't teleport",
+			"QuickPort: looks for room by the pad so it doesn't put you inside a wall",
 			"Purchases boxes are longer, in the buy phase and on Tab",
 		},
 	},

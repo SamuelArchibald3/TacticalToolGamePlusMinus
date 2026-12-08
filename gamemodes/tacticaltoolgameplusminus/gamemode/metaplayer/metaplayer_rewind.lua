@@ -217,7 +217,8 @@ end
 
 
 --Where a quickport can put this player without them ending up in a wall, or nil
---when nowhere near the port fits.
+--when nowhere near the port fits - the quickport then goes to its old spot
+--anyway.
 --
 --The port sits 15 above the floor it landed on, and the teleport used to go
 --straight to 32 above that. Under a low ceiling, against a wall or with a

@@ -63,13 +63,10 @@ function ENT:DoAbility()
 		if IsValid( self.PreviousEnt ) then
 			if self.PreviousEnt.Built != true then return end
 		
-			--nowhere by the pad the player fits: refuse, uncharged, and leave
-			--the port out so they can try again once it is clear
+			--nowhere by the pad the player fits: teleport anyway, to the old
+			--spot 32 above the pad
 			local portpos = self.Owner:FindQuickportSpot( self.PreviousEnt )
-			if portpos == nil then
-				self:CooldownSound()
-				return
-			end
+				or self.PreviousEnt:GetPos() + Vector( 0, 0, 32 )
 
 			self.Owner:SetPos( portpos )
 			
