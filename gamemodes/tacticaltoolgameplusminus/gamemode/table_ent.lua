@@ -544,10 +544,9 @@ model = "models/props_junk/metal_paintcan001a.mdl",
 sound_explode = "vehicles/airboat/pontoon_impact_hard1.wav",
 --The damage at the middle of the blast, down to nothing at iradiusoverride: a
 --direct hit does about 97% of it, and with health a whole number that comes
---to 25 off. It was 55 when the bomb was in the way of its own blast, and a
---direct hit did 18 to a box and 14 to a boulder; a clip of six breaks a
---sentry at this.
-imagnitude = 25,
+--to 30 off at 31. It was 55 when the bomb was in the way of its own blast, and a
+--direct hit did 18 to a box and 14 to a boulder.
+imagnitude = 31,
 iradiusoverride = 200,
 takes_damage = false,
 force_radius = 128,

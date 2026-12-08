@@ -139,6 +139,9 @@ function SetEntityDamage( ent, dmginfo )
 		elseif explosion.DamageBuildingOnly == true and ent:IsPlayer() then
 			//print("taking away explosion damage from player")
 			dmginfo:ScaleDamage( 0 )
+		--a building bomb does not damage a planted C4
+		elseif explosion.DamageBuildingOnly == true and ent:GetClass() == "ent_c4" then
+			dmginfo:ScaleDamage( 0 )
 		end
 	end
 	

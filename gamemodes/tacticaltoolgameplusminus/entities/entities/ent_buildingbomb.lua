@@ -61,7 +61,8 @@ function ENT:KnockBackStuff()
 	for k, ent in pairs( orgin_ents ) do
 	
 		--special var to give to stuff i dont want to be knockbackable for some reason
-		if ent.CanAirblast != false then
+		--C4 is left alone by this bomb altogether, blast and push
+		if ent.CanAirblast != false and ent:GetClass() != "ent_c4" then
 		
 			//local self_vec = self:GetPos()
 			//local target_vec = ent:GetPos()

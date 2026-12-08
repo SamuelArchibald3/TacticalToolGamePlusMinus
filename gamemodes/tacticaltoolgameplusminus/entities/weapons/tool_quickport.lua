@@ -27,13 +27,15 @@ function SWEP:SecondaryAttack()
 	--teleport to the quickport
 	if IsValid( self.CurQuickPort ) then
 		if self.CurQuickPort.Built != true then return end
-	
+		if !SERVER then return end
+
+		--nowhere by the pad the player fits: refuse, uncharged
+		local portpos = self.Owner:FindQuickportSpot( self.CurQuickPort )
+		if portpos == nil then return end
+
 		self:TakePrimaryAmmo(1)
 		self.Weapon:SetNextPrimaryFire( CurTime() + self.Primary.Delay )
-	
-		local portpos = self.CurQuickPort:GetPos()
-			portpos:Add(Vector(0,0,32))
-			
+
 		self.Owner:SetPos( portpos )
 		
 		self.CurQuickPort:EmitSound( self.Ref.sound_teleport )

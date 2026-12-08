@@ -63,9 +63,14 @@ function ENT:DoAbility()
 		if IsValid( self.PreviousEnt ) then
 			if self.PreviousEnt.Built != true then return end
 		
-			local portpos = self.PreviousEnt:GetPos()
-				portpos:Add(Vector(0,0,32))
-				
+			--nowhere by the pad the player fits: refuse, uncharged, and leave
+			--the port out so they can try again once it is clear
+			local portpos = self.Owner:FindQuickportSpot( self.PreviousEnt )
+			if portpos == nil then
+				self:CooldownSound()
+				return
+			end
+
 			self.Owner:SetPos( portpos )
 			
 			self.PreviousEnt:EmitSound( self.Ref.sound_teleport )

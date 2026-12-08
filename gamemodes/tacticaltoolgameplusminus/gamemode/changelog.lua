@@ -8,6 +8,14 @@
 
 TTG_CHANGELOG = {
 	{
+		date = "Dec 6",
+		notes = {
+			"Building Bomb: 30 damage per direct hit (was 25), and no longer hits C4",
+			"QuickPort: never puts you inside a wall. If there's no room by the pad, it doesn't teleport",
+			"Purchases boxes are longer, in the buy phase and on Tab",
+		},
+	},
+	{
 		date = "Nov 29",
 		notes = {
 			"Repair Stick: 25 per hit (was 15), swings every second (was 1.5), longer reach",

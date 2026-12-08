@@ -216,6 +216,52 @@ function TTGPlayer:RewindCanFit( pos )
 end
 
 
+--Where a quickport can put this player without them ending up in a wall, or nil
+--when nowhere near the port fits.
+--
+--The port sits 15 above the floor it landed on, and the teleport used to go
+--straight to 32 above that. Under a low ceiling, against a wall or with a
+--barrier built on the pad, that is inside something, and there is no respawn
+--to get out of it. So try that spot first, then lower down to standing on the
+--floor, then rings around the pad, and take the first one the standing hull
+--fits in. Each one also needs a clear line from the pad, or a thin wall would
+--let the search come out on its other side.
+local PORT_HEIGHTS = { 32, 16, 0, -14 }
+local PORT_RINGS = { 0, 16, 32, 48 }
+
+function TTGPlayer:FindQuickportSpot( port )
+	local origin = port:GetPos()
+	local filter = { self, port }
+
+	for _, radius in ipairs( PORT_RINGS ) do
+		local steps = radius == 0 and 1 or 8
+
+		for i = 0, steps - 1 do
+			local yaw = math.rad( i * 360 / steps )
+			local offset = Vector( math.cos( yaw ) * radius, math.sin( yaw ) * radius, 0 )
+
+			for _, height in ipairs( PORT_HEIGHTS ) do
+				local spot = origin + offset + Vector( 0, 0, height )
+
+				local line = util.TraceLine( {
+					start = origin,
+					endpos = spot + Vector( 0, 0, 8 ),
+					mask = MASK_PLAYERSOLID,
+					filter = filter,
+					collisiongroup = COLLISION_GROUP_PLAYER_MOVEMENT,
+				} )
+
+				if not line.Hit and self:RewindCanFit( spot ) then
+					return spot
+				end
+			end
+		end
+	end
+
+	return nil
+end
+
+
 --Wall-grab parks the player on MOVETYPE_NONE and only its own DetachJump puts
 --MOVETYPE_WALK back. Move them without detaching and they hang motionless in
 --open air until they press the key again.

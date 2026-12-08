@@ -62,8 +62,9 @@ end
 function DermaScoreboard()
 	local ply = LocalPlayer()
 	local panel_width = 300
-	local panel_height = 450
-	
+	--same long boxes as the buy phase's purchases panels
+	local panel_height = TTG_PurchasesPanelHeight()
+
 	--RED team for spectators
 	local PanelFriendly = vgui.Create( "DFrame" )
 	PanelFriendly:SetPos( 25, 100 )
