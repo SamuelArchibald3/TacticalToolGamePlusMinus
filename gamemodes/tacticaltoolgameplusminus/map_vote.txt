@@ -34,7 +34,7 @@ ttg_nukevlan
 # ttg_3path_a1
 ttg_keep_a2
 ttg_gate_a2
-ttg_switchback_a1
+ttg_switchback_a2
 
 # Counter-Strike: Source's de_dust2, ported by mapsrc/port_css.py
 ttg_dust2_a1
