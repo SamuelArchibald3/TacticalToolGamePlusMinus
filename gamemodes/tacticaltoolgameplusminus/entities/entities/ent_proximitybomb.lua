@@ -84,6 +84,7 @@ function ENT:Think()
 	for k, ent in pairs( orgin_ents ) do
 		if ent:IsValidGamePlayer() and ent:Team() != self.TTG_Team then
 			self:StartEffect()
+			return --only explode once, even with several enemies in range
 		end
 	end
 	
@@ -102,6 +103,8 @@ end
 
 //does the affect at the pos position
 function ENT:StartEffect(  )
+	--Remove() is deferred to end of tick, so guard against a second explosion this tick
+	if self.AlreadyExploded == true then return end
 	self.AlreadyExploded = true
 
 	local explosion = ents.Create( "env_explosion" )		///create an explosion and delete the prop
