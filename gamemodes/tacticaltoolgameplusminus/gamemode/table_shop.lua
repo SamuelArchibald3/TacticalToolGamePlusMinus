@@ -292,6 +292,19 @@ bind_r = "Reload",
 }
 ,
 
+purchase_portalgun =
+{
+name = "purchase_portalgun",
+print_name = "Portal Gun",
+class = "gun",
+tool_name = "tool_portalgun",
+description = "Shoots a pair of linked portals onto walls, floors or ceilings. \nWalking into one sends you out of the other, keeping your speed. \nOnly allies can use your portals. Enemies can shoot them down.",
+bind_primary = "Place blue portal",
+bind_alt = "Place orange portal",
+bind_r = "Reload",
+}
+,
+
 purchase_missile =
 {
 name = "purchase_whistlemissile",

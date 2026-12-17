@@ -541,6 +541,26 @@ reload_sound = Sound("weapons/smg_worldreload.wav")	,
 }
 ,
 
+tool_portalgun =
+{
+name = "tool_portalgun",
+print_name = "Portal Gun",
+class = "gun",
+thrown_ent = "ent_portal",
+range = 2000,
+rate_of_fire = .6,
+clip_size = 4,
+reload_time = 4,
+anim_time = .28,
+automatic = false,
+v_model = "models/weapons/c_toolgun.mdl",
+w_model = "models/weapons/w_toolgun.mdl",
+color_skin = Color(255,255,255,255),
+shoot_sound = Sound("weapons/physcannon/superphys_launch1.wav"),
+reload_sound = Sound("weapons/smg_worldreload.wav"),
+}
+,
+
 tool_sniper =
 {
 name = "tool_sniper",

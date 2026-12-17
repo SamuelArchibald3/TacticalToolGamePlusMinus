@@ -337,6 +337,23 @@ build_time = 5,
 
 
 
+ent_portal =
+{
+name = "ent_portal",
+print_name = "Portal",
+model = "models/hunter/tubes/circle2x2.mdl",
+model_scale = .6,
+sound_place = "weapons/physcannon/energy_bounce1.wav",
+sound_teleport = "npc/scanner/cbot_energyexplosion1.wav",
+takes_damage = true,
+damage_color_override = true,	--keeps its blue/orange instead of the team colour
+health = 60,
+radius = 40,
+cooldown = .75,
+exit_speed = 200,
+}
+,
+
 ent_lasso =
 {
 name = "ent_lasso",
